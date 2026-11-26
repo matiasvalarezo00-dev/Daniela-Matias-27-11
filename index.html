@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#351342">
+  <title>Para mi Daniela</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: #38213d; background: #27102f; font-family: Arial, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+
+    body > .video-fondo {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .72;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: #28112b66;
+      pointer-events: none;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      min-height: 115vh;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: white;
+      background: transparent;
+    }
+
+    .capa {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #21102b66, #32133dcc);
+    }
+
+    .contenido-portada {
+      position: relative;
+      z-index: 1;
+      width: min(850px, 90%);
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .sobre-titulo {
+      color: #f5c7dc;
+      font-size: .78rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 400;
+    }
+
+    h1 {
+      margin: 18px 0;
+      font-size: clamp(58px, 11vw, 120px);
+      line-height: .96;
+    }
+
+    h1 span {
+      color: #f2bdd5;
+      font-style: italic;
+    }
+
+    .introduccion {
+      max-width: 560px;
+      margin: 24px auto 30px;
+      color: #f8eaf4;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .boton {
+      display: inline-block;
+      padding: 13px 21px;
+      border: 1px solid #ffffffa0;
+      border-radius: 30px;
+      color: white;
+      background: #ffffff18;
+      cursor: pointer;
+      font-size: 15px;
+      transition: .2s;
+    }
+
+    .boton:hover {
+      background: #ffffff35;
+      transform: translateY(-2px);
+    }
+
+    .boton-musica {
+      position: fixed;
+      z-index: 5;
+      top: 18px;
+      right: 18px;
+      color: white;
+      background: #351342e8;
+      border: 1px solid #ffffff80;
+    }
+
+    .bajar {
+      position: absolute;
+      z-index: 1;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #f9e8f2;
+      font-size: 12px;
+      letter-spacing: .15em;
+    }
+
+    section { padding: 90px 20px; }
+
+    .contenedor {
+      width: min(1050px, 100%);
+      margin: auto;
+    }
+
+    .encabezado-seccion {
+      max-width: 650px;
+      margin: 0 auto 38px;
+      text-align: center;
+    }
+
+    .etiqueta {
+      color: #985382;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 12px 0;
+      color: #4c2853;
+      font-size: clamp(38px, 6vw, 62px);
+    }
+
+    .encabezado-seccion p {
+      color: #785f78;
+      line-height: 1.7;
+    }
+
+    .carta {
+      background: linear-gradient(135deg, #faeaf2e8, #f1e7f6df);
+    }
+
+    .texto-carta {
+      max-width: 760px;
+      margin: auto;
+      padding: clamp(25px, 6vw, 60px);
+      border-radius: 22px;
+      background: #fffafd;
+      box-shadow: 0 20px 60px #57264d12;
+      text-align: center;
+    }
+
+    .texto-carta p {
+      color: #694e6a;
+      font: italic 20px/1.9 Georgia, serif;
+    }
+
+    .firma {
+      margin-top: 25px;
+      color: #985382;
+      font: italic 24px Georgia, serif;
+    }
+
+    .fotos { background: #fffafdce; }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .foto {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.6;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #edc2d9, #b78bc7 58%, #76538d);
+    }
+
+    .foto-video {
+      grid-column: span 3;
+      aspect-ratio: 16 / 9;
+    }
+
+    .foto img, .foto video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pie-foto {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 36px 14px 15px;
+      color: white;
+      background: linear-gradient(transparent, #301239b8);
+      font-family: Georgia, serif;
+      font-size: 18px;
+    }
+
+    .razones {
+      color: white;
+      background: linear-gradient(135deg, #492052e8, #793f79e8);
+    }
+
+    .razones h2 { color: white; }
+    .razones .encabezado-seccion p { color: #efdeef; }
+
+    .lista-razones {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .razon {
+      min-height: 135px;
+      padding: 22px;
+      border: 1px solid #ffffff28;
+      border-radius: 16px;
+      background: #ffffff12;
+    }
+
+    .razon h3 {
+      margin: 0 0 10px;
+      color: #f4c3da;
+      font: 24px Georgia, serif;
+    }
+
+    .razon p {
+      margin: 0;
+      color: #f7eaf5;
+      line-height: 1.6;
+    }
+
+    .final {
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 100%, #f5cce0e8, #fffafddc 70%);
+    }
+
+    .final h2 { margin: 15px auto 25px; }
+
+    footer {
+      padding: 22px;
+      color: #8d758a;
+      background: #fffafd;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    #mensaje-final {
+      min-height: 25px;
+      margin-top: 18px;
+      color: #71366f;
+      font-family: Georgia, serif;
+      font-size: 21px;
+    }
+
+    #poema {
+      max-width: 680px;
+      margin: 28px auto 0;
+      color: #694e6a;
+      font: italic 20px/1.9 Georgia, serif;
+    }
+
+    @media (max-width: 700px) {
+      section { padding: 65px 16px; }
+      .galeria { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .lista-razones { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .foto { border-radius: 12px; }
+      .foto-video { grid-column: span 2; }
+    }
+
+    @media (max-width: 430px) {
+      .lista-razones { grid-template-columns: 1fr; }
+      .introduccion { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <video class="video-fondo" autoplay muted loop playsinline>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+
+  <audio id="cancion" src="Periódico de Ayer.mp3" loop></audio>
+
+  <header class="hero" id="inicio">
+    <div class="capa"></div>
+    <button class="boton boton-musica" id="boton-musica" type="button">Reproducir música</button>
+
+    <div class="contenido-portada">
+      <div class="sobre-titulo">Un detalle para mi Daniela</div>
+      <h1>Para mi<br><span>Daniela</span></h1>
+      <p class="introduccion">
+        Quería hacerte un espacio para guardar algunos recuerdos y decirte
+        lo mucho que significas para mí.
+      </p>
+      <a class="boton" href="#carta">Ver la página</a>
+    </div>
+
+    <a class="bajar" href="#carta">DESLIZA PARA CONTINUAR</a>
+  </header>
+
+  <main>
+    <section class="carta" id="carta">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <div class="etiqueta">Unas palabras</div>
+          <h2>Para Daniela</h2>
+        </div>
+
+        <div class="texto-carta">
+          <p>
+            Daniela, la amo mucho. Me gusta compartir mis días contigo, hablar
+            de cualquier cosa y convertir momentos simples en recuerdos que
+            guardo con cariño. Gracias por ser como eres y por estar en mi vida.
+          </p>
+          <p>
+            Hice esta página pensando en usted. Cada día a su lado es especial,
+            y deseo seguir sumando recuerdos juntos hasta el año 3000.
+          </p>
+          <div class="firma">Con todo mi amor, Matías Valarezo</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="carta" id="cada-mes">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <div class="etiqueta">Cada día 27</div>
+          <h2>Un mes más a tu lado</h2>
+          <p>
+            Elige un mes para leer una dedicatoria. Este detalle es para
+            celebrar el día 27 de todos los meses.
+          </p>
+        </div>
+
+        <div class="texto-carta">
+          <label for="mes">Dedicatoria del mes:</label>
+          <select id="mes" style="display:block;margin:14px auto;padding:10px 14px;border:1px solid #d7b5d2;border-radius:8px;background:#fffafd;color:#4c2853;font-size:16px;">
+            <option value="todos">Todos los meses</option>
+            <option value="anual">Cada 27 de noviembre hasta el año 3000</option>
+            <option value="0">Enero</option>
+            <option value="1">Febrero</option>
+            <option value="2">Marzo</option>
+            <option value="3">Abril</option>
+            <option value="4">Mayo</option>
+            <option value="5">Junio</option>
+            <option value="6">Julio</option>
+            <option value="7">Agosto</option>
+            <option value="8">Septiembre</option>
+            <option value="9">Octubre</option>
+            <option value="10">Noviembre</option>
+            <option value="11">Diciembre</option>
+          </select>
+
+          <p id="frase-mes" aria-live="polite"></p>
+          <p id="fecha-27"></p>
+
+          <button class="boton" id="otra-frase" type="button" style="background:#71366f">
+            Ver otra frase
+          </button>
+
+          <div id="opcion-anual" style="display:none;margin:20px auto;">
+            <label for="anio-aniversario">Elige el año:</label>
+            <input id="anio-aniversario" type="number" min="2026" max="3000" value="2026" style="display:block;margin:12px auto;padding:10px;border:1px solid #d7b5d2;border-radius:8px;font-size:16px;">
+            <p id="frase-anual" aria-live="polite"></p>
+          </div>
+
+          <div id="frases-todos" style="display:none;text-align:left;line-height:1.8;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fotos" id="fotos">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <div class="etiqueta">Nuestros recuerdos</div>
+          <h2>Momentos favoritos</h2>
+          <p>Cambia las rutas de las imágenes por tus propias fotos.</p>
+        </div>
+
+        <div class="galeria">
+          <div class="foto">
+            <img src="foto.png.jpeg" alt="Foto de un recuerdo juntos" onerror="this.style.display='none'">
+            <div class="pie-foto">Un día para recordar</div>
+          </div>
+
+          <div class="foto">
+            <img src="foto2.png.jpeg" alt="Foto de ella" onerror="this.style.display='none'">
+            <div class="pie-foto">Tu sonrisa</div>
+          </div>
+
+          <div class="foto">
+            <img src="foto3.png.jpeg" alt="Foto de un paseo" onerror="this.style.display='none'">
+            <div class="pie-foto">Un paseo juntos</div>
+          </div>
+
+          <div class="foto">
+            <img src="foto4.png.jpeg" alt="Foto de un momento especial" onerror="this.style.display='none'">
+            <div class="pie-foto">Ese momento especial</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fotos" id="video">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <div class="etiqueta">Un recuerdo especial</div>
+          <h2>Un video de nosotros</h2>
+        </div>
+
+        <div class="galeria">
+          <div class="foto foto-video">
+            <video src="video1.png.mp4" controls playsinline preload="metadata" aria-label="Video de ustedes"></video>
+            <div class="pie-foto">Un video de nosotros</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="razones" id="razones">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <div class="etiqueta">Cosas que me gustan de ti</div>
+          <h2>Así eres tú</h2>
+          <p>Puedes cambiar estos textos por detalles que solo ustedes conocen.</p>
+        </div>
+
+        <div class="lista-razones">
+          <article class="razon">
+            <h3>Tu sonrisa</h3>
+            <p>Me alegra hasta los días más pesados.</p>
+          </article>
+
+          <article class="razon">
+            <h3>Tu forma de ser</h3>
+            <p>Tienes algo que hace que todo se sienta más bonito.</p>
+          </article>
+
+          <article class="razon">
+            <h3>Nuestras charlas</h3>
+            <p>Me encanta que podamos hablar de todo.</p>
+          </article>
+
+          <article class="razon">
+            <h3>Tu compañía</h3>
+            <p>Contigo, hasta un día normal se vuelve especial.</p>
+          </article>
+
+          <article class="razon">
+            <h3>Tu cariño</h3>
+            <p>Gracias por todos esos pequeños detalles.</p>
+          </article>
+
+          <article class="razon">
+            <h3>Ser tú</h3>
+            <p>Me gustas tal y como eres.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="contenedor">
+        <div class="etiqueta">Un último detalle</div>
+        <h2>Daniela, la amo mucho</h2>
+
+        <button class="boton" style="background:#71366f" id="boton-final" type="button">
+          Pulsa aquí
+        </button>
+
+        <div id="mensaje-final"></div>
+
+        <p id="poema">
+          Daniela, tu nombre alegra mis días,<br>
+          tu risa hace más cálido el camino.<br>
+          En cada día 27 guardo un recuerdo,<br>
+          y cada año agradezco tenerte conmigo.<br>
+          Que el tiempo nos regale mil historias,<br>
+          hasta el año 3000, siempre a tu lado.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Hecho por Matías Valarezo · <span id="anio"></span></footer>
+
+  <script>
+    const cancion = document.getElementById('cancion');
+    const botonMusica = document.getElementById('boton-musica');
+
+    botonMusica.addEventListener('click', async () => {
+      if (cancion.paused) {
+        try {
+          await cancion.play();
+          botonMusica.textContent = 'Pausar música';
+        } catch {
+          botonMusica.textContent = 'Revisa media/cancion.mp3';
+        }
+      } else {
+        cancion.pause();
+        botonMusica.textContent = 'Reproducir música';
+      }
+    });
+
+    const frasesAnuales = [
+      'Daniela, cada noviembre me alegra celebrar nuestra historia.',
+      'Un año más para guardar recuerdos bonitos contigo.',
+      'La amo mucho y me encanta compartir la vida a su lado.',
+      'Cada 27 de noviembre vuelve a ser una fecha especial por usted.',
+      'Gracias por hacer que cada año tenga momentos inolvidables.',
+      'Daniela, mi cariño por usted crece con cada recuerdo.',
+      'Un nuevo año, la misma alegría de tenerla en mi vida.',
+      'Siempre habrá motivos para celebrar nuestro amor.',
+      'Cada noviembre trae otra razón para sonreír juntos.',
+      'La elijo en los días tranquilos y en los días extraordinarios.',
+      'Su compañía sigue siendo mi parte favorita de cada año.',
+      'Daniela, quiero sumar historias hermosas a su lado hasta el año 3000.'
+    ];
+
+    let anioDeLaFrase = new Date().getFullYear() - 1;
+    let indiceFraseAnual = 0;
+
+    document.getElementById('boton-final').addEventListener('click', () => {
+      if (anioDeLaFrase < 3000) anioDeLaFrase++;
+
+      const frase = frasesAnuales[indiceFraseAnual % frasesAnuales.length];
+      const final3000 = anioDeLaFrase === 3000
+        ? ' Llegamos al año 3000 con todo este amor.'
+        : '';
+
+      document.getElementById('mensaje-final').textContent =
+        `27 de noviembre de ${anioDeLaFrase}: ${frase}${final3000}`;
+
+      indiceFraseAnual++;
+    });
+
+    const frasesPorMes = [
+      [
+        'Enero empieza más bonito porque estás a mi lado.',
+        'Daniela, comenzar el año contigo es mi parte favorita.',
+        'Mi deseo para enero es seguir llenando el año de recuerdos contigo.'
+      ],
+      [
+        'Febrero me recuerda lo afortunado que soy de compartir mi vida contigo.',
+        'Cada día contigo tiene algo que celebrar.',
+        'Daniela, haces que hasta los días tranquilos sean especiales.'
+      ],
+      [
+        'Marzo trae nuevos días para seguir creando recuerdos juntos.',
+        'Me gusta cada plan, cada charla y cada momento contigo.',
+        'Este día 27 celebro la suerte de tenerte en mi vida.'
+      ],
+      [
+        'Abril es perfecto para recordarte cuánto te amo.',
+        'Contigo, los días sencillos se convierten en mis favoritos.',
+        'Daniela, gracias por hacer tan bonito nuestro camino.'
+      ],
+      [
+        'Mayo se siente más cálido con tu compañía.',
+        'Me encanta aprender cosas nuevas de ti cada día.',
+        'Otro día 27 para guardar un recuerdo bonito contigo.'
+      ],
+      [
+        'Junio llega con más razones para amarte.',
+        'La mitad del año y todavía me emocionan todos nuestros momentos.',
+        'Daniela, mi lugar favorito siempre es a tu lado.'
+      ],
+      [
+        'Julio me recuerda que los mejores planes son contigo.',
+        'Quiero que este mes tenga muchas risas y recuerdos juntos.',
+        'Cada día a tu lado es un regalo que valoro mucho.'
+      ],
+      [
+        'Agosto: gracias por llenar mis días de alegría.',
+        'Me encanta la persona que eres y todo lo que compartimos.',
+        'Hoy celebramos otro mes de nuestra historia.'
+      ],
+      [
+        'Septiembre y todos los meses, mi lugar favorito sigue siendo contigo.',
+        'Daniela, haces que mi mundo tenga más color.',
+        'Que este día 27 sea uno de muchos recuerdos felices.'
+      ],
+      [
+        'Octubre: me encanta seguir sumando momentos a tu lado.',
+        'Tu compañía hace que cualquier lugar se sienta especial.',
+        'Te amo por cada detalle que te hace ser tú.'
+      ],
+      [
+        'Noviembre trae otro día 27 para celebrar nuestro amor.',
+        'Gracias por cada conversación, cada risa y cada abrazo.',
+        'Daniela, cada mes contigo ocupa un lugar especial en mi corazón.'
+      ],
+      [
+        'Diciembre cierra el año y quiero seguir a tu lado hasta el año 3000.',
+        'Mi mejor recuerdo del año es todo lo que compartimos.',
+        'Que lleguen muchos años más para celebrar cada día 27 contigo.'
+      ]
+    ];
+
+    const nombresMeses = [
+      'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+      'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+    ];
+
+    const selectorMes = document.getElementById('mes');
+    let indiceFrase = 0;
+
+    const actualizarDedicatoria = () => {
+      const lista = document.getElementById('frases-todos');
+      const frase = document.getElementById('frase-mes');
+      const fecha = document.getElementById('fecha-27');
+      const botonOtra = document.getElementById('otra-frase');
+      const opcionAnual = document.getElementById('opcion-anual');
+
+      if (selectorMes.value === 'anual') {
+        frase.style.display = 'none';
+        fecha.style.display = 'none';
+        botonOtra.style.display = 'none';
+        lista.style.display = 'none';
+        opcionAnual.style.display = 'block';
+        actualizarFraseAnual();
+        return;
+      }
+
+      opcionAnual.style.display = 'none';
+
+      if (selectorMes.value === 'todos') {
+        frase.style.display = 'none';
+        fecha.style.display = 'none';
+        botonOtra.style.display = 'none';
+        lista.style.display = 'block';
+        lista.innerHTML = frasesPorMes
+          .map((grupo, indice) =>
+            `<h3>27 de ${nombresMeses[indice]}</h3>${grupo.map(texto => `<p>${texto}</p>`).join('')}`
+          )
+          .join('');
+        return;
+      }
+
+      const mes = Number(selectorMes.value);
+      lista.style.display = 'none';
+      frase.style.display = 'block';
+      fecha.style.display = 'block';
+      botonOtra.style.display = 'inline-block';
+      frase.textContent =
+        frasesPorMes[mes][indiceFrase % frasesPorMes[mes].length];
+      fecha.textContent =
+        `Nuestra fecha especial: 27 de ${nombresMeses[mes]}.`;
+    };
+
+    selectorMes.value = 'todos';
+
+    selectorMes.addEventListener('change', () => {
+      indiceFrase = 0;
+      actualizarDedicatoria();
+    });
+
+    document.getElementById('otra-frase').addEventListener('click', () => {
+      indiceFrase++;
+      actualizarDedicatoria();
+    });
+
+    const anioAniversario = document.getElementById('anio-aniversario');
+
+    const actualizarFraseAnual = () => {
+      const actual = new Date().getFullYear();
+      anioAniversario.min = actual;
+
+      if (!anioAniversario.value || Number(anioAniversario.value) < actual) {
+        anioAniversario.value = actual;
+      }
+
+      if (Number(anioAniversario.value) > 3000) {
+        anioAniversario.value = 3000;
+      }
+
+      const anio = anioAniversario.value;
+      document.getElementById('frase-anual').textContent =
+        `Daniela, el 27 de noviembre de ${anio} y cada 27 de noviembre hasta el año 3000, celebraré lo mucho que la amo y nuestra historia juntos.`;
+    };
+
+    anioAniversario.addEventListener('input', actualizarFraseAnual);
+    actualizarDedicatoria();
+
+    document.getElementById('anio').textContent =
+      new Date().getFullYear();
+  </script>
+</body>
+</html>
